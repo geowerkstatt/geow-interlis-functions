@@ -3,7 +3,6 @@ package ch.geowerkstatt.ilivalidator.extensions.functions;
 import ch.interlis.ili2c.Ili2cFailure;
 import ch.interlis.iox.IoxException;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -29,7 +28,6 @@ class FilterIoxPluginTest {
     }
 
     @Test
-    @Disabled("Escape sequences in strings (https://github.com/claeis/ili2c/issues/124)")
     public void filterTextAttr() throws Ili2cFailure, IoxException {
         vh.runValidation(new String[]{TEST_DATA}, new String[]{"Filter/MandatoryConstraintsText.ili"});
         assertEquals(1, vh.getErrs().size());

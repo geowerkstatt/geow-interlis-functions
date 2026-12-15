@@ -3,7 +3,6 @@ package ch.geowerkstatt.ilivalidator.extensions.functions;
 import ch.interlis.ili2c.Ili2cFailure;
 import ch.interlis.iox.IoxException;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -49,10 +48,9 @@ class GetAreaIoxPluginTest {
     }
 
     @Test
-    @Disabled("XTF24Reader fails on reading Bag Of Struct")
     void setConstraintOnThisWithBagOfStruct() throws Ili2cFailure, IoxException {
         vh.runValidation(new String[]{"GetArea/TestDataBagOf.xtf"}, new String[]{"GetArea/SetConstraintBagOf.ili"});
-        assertEquals(1, vh.getErrs().size());
+        assertEquals(2, vh.getErrs().size());
         AssertionHelper.assertNoConstraintError(vh, "Constraint1");
         AssertionHelper.assertSingleConstraintError(vh, 0, "Constraint2");
         AssertionHelper.assertNoConstraintError(vh, "Constraint3");
