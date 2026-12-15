@@ -94,4 +94,8 @@ public final class ValidationTestHelper {
     public ArrayList<IoxLogEvent> getWarn() {
         return logCollector.getWarn();
     }
+
+    public ArrayList<IoxLogEvent> getInfo() {
+        return logCollector.getInfo();
+    }
 }
