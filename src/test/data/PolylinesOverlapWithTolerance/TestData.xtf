@@ -337,7 +337,7 @@
                         </geom:coord>
                     </geom:polyline>
                 </TestSuite:geometry>
-                <TestSuite:testCase>middleSectionOverlap</TestSuite:testCase>
+                <TestSuite:testCase>middleSegmentOverlap</TestSuite:testCase>
             </TestSuite:TestClass>
             <TestSuite:TestClass ili:tid="11b">
                 <TestSuite:geometry>
@@ -360,7 +360,7 @@
                         </geom:coord>
                     </geom:polyline>
                 </TestSuite:geometry>
-                <TestSuite:testCase>middleSectionOverlap</TestSuite:testCase>
+                <TestSuite:testCase>middleSegmentOverlap</TestSuite:testCase>
             </TestSuite:TestClass>
             <TestSuite:TestClass ili:tid="12a">
                 <TestSuite:geometry>
@@ -395,6 +395,104 @@
                     </geom:polyline>
                 </TestSuite:geometry>
                 <TestSuite:testCase>cornerAcrossLine</TestSuite:testCase>
+            </TestSuite:TestClass>
+            <TestSuite:TestClass ili:tid="13a">
+                <TestSuite:geometry>
+                    <geom:polyline>
+                        <geom:coord>
+                            <geom:c1>2613000.000</geom:c1>
+                            <geom:c2>1200000.000</geom:c2>
+                        </geom:coord>
+                        <geom:coord>
+                            <geom:c1>2613010.000</geom:c1>
+                            <geom:c2>1200000.000</geom:c2>
+                        </geom:coord>
+                    </geom:polyline>
+                </TestSuite:geometry>
+                <TestSuite:testCase>endpointGap</TestSuite:testCase>
+            </TestSuite:TestClass>
+            <TestSuite:TestClass ili:tid="13b">
+                <TestSuite:geometry>
+                    <geom:polyline>
+                        <geom:coord>
+                            <geom:c1>2613010.002</geom:c1>
+                            <geom:c2>1200000.000</geom:c2>
+                        </geom:coord>
+                        <geom:coord>
+                            <geom:c1>2613020.000</geom:c1>
+                            <geom:c2>1200000.000</geom:c2>
+                        </geom:coord>
+                    </geom:polyline>
+                </TestSuite:geometry>
+                <TestSuite:testCase>endpointGap</TestSuite:testCase>
+            </TestSuite:TestClass>
+            <TestSuite:TestClass ili:tid="14a">
+                <TestSuite:geometry>
+                    <geom:polyline>
+                        <geom:coord>
+                            <geom:c1>2614000.000</geom:c1>
+                            <geom:c2>1200000.000</geom:c2>
+                        </geom:coord>
+                        <geom:coord>
+                            <geom:c1>2614010.000</geom:c1>
+                            <geom:c2>1200000.000</geom:c2>
+                        </geom:coord>
+                    </geom:polyline>
+                </TestSuite:geometry>
+                <TestSuite:testCase>cornerGap</TestSuite:testCase>
+            </TestSuite:TestClass>
+            <TestSuite:TestClass ili:tid="14b">
+                <TestSuite:geometry>
+                    <geom:polyline>
+                        <geom:coord>
+                            <geom:c1>2614010.002</geom:c1>
+                            <geom:c2>1200000.000</geom:c2>
+                        </geom:coord>
+                        <geom:coord>
+                            <geom:c1>2614010.002</geom:c1>
+                            <geom:c2>1200010.000</geom:c2>
+                        </geom:coord>
+                    </geom:polyline>
+                </TestSuite:geometry>
+                <TestSuite:testCase>cornerGap</TestSuite:testCase>
+            </TestSuite:TestClass>
+            <TestSuite:TestClass ili:tid="15a">
+                <TestSuite:geometry>
+                    <geom:polyline>
+                        <geom:coord>
+                            <geom:c1>2615000.000</geom:c1>
+                            <geom:c2>1200000.000</geom:c2>
+                        </geom:coord>
+                        <geom:coord>
+                            <geom:c1>2615020.000</geom:c1>
+                            <geom:c2>1200000.000</geom:c2>
+                        </geom:coord>
+                        <geom:coord>
+                            <geom:c1>2615030.000</geom:c1>
+                            <geom:c2>1199990.000</geom:c2>
+                        </geom:coord>
+                    </geom:polyline>
+                </TestSuite:geometry>
+                <TestSuite:testCase>sectionOverlap</TestSuite:testCase>
+            </TestSuite:TestClass>
+            <TestSuite:TestClass ili:tid="15b">
+                <TestSuite:geometry>
+                    <geom:polyline>
+                        <geom:coord>
+                            <geom:c1>2615000.000</geom:c1>
+                            <geom:c2>1200010.000</geom:c2>
+                        </geom:coord>
+                        <geom:coord>
+                            <geom:c1>2615010.000</geom:c1>
+                            <geom:c2>1200000.003</geom:c2>
+                        </geom:coord>
+                        <geom:coord>
+                            <geom:c1>2615030.000</geom:c1>
+                            <geom:c2>1200000.003</geom:c2>
+                        </geom:coord>
+                    </geom:polyline>
+                </TestSuite:geometry>
+                <TestSuite:testCase>sectionOverlap</TestSuite:testCase>
             </TestSuite:TestClass>
         </TestSuite:FunctionTestTopic>
     </ili:datasection>

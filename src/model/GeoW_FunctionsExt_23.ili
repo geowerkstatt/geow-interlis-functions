@@ -85,6 +85,7 @@ CONTRACTED MODEL GeoW_FunctionsExt
     FUNCTION PolylinesOverlap (Objects: OBJECTS OF ANYCLASS; LineAttr: TEXT): BOOLEAN;
 
     !!@ fn.description = "Prüft, ob sich die Linien-Geometrien überlappen oder eine gemeinsame Teilstrecke vorhanden ist. Für 'Objects' können Objekte oder Geometrien angegeben werden. Für 'LineAttr' soll der Pfad zur Linien-Geometrie in INTERLIS 2 Syntax angegeben werden. Falls 'Objects' bereits die Geometrien enthält, soll für 'LineAttr' 'UNDEFINED' übergeben werden.";
+    !!@ fn.remarks = "Zwei Linien überlappen sich, wenn sie auf einer Strecke höchstens die Toleranz voneinander entfernt sind. Die Strecke beginnt und endet an Stützpunkten, die innerhalb der Toleranz der anderen Linie liegen, und muss länger als die Toleranz sein. Eine kürzere Strecke zählt nur, wenn beide Linien darin enden und sich ihre Enden überragen. Kreuzungen gelten nicht als Überlappungen und Zwischenpunkte von Kreisbögen gelten nicht als Stützpunkte.";
     !!@ fn.param = "Objects: Ausgangsobjekte oder Geometrien.";
     !!@ fn.param = "LineAttr: Pfad zum Geometrieattribut oder UNDEFINED.";
     !!@ fn.param = "Tolerance: Toleranz, innerhalb welcher eine Überlappung auftreten kann.";

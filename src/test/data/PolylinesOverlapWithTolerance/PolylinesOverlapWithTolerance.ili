@@ -14,7 +14,7 @@ MODEL TestSuite
 
     CLASS TestClass =
       geometry : POLYLINE WITH (STRAIGHTS, ARCS) VERTEX CHKoord;
-      testCase : (sideBySide, rightAngleCrossing, endpointTouch, endsOverlap, tJunction, crossingNearVertices, arcTouchesLine, nearlyParallel, nearlyParallelEndInTolerance, cornerEndsOverlap, middleSectionOverlap, cornerAcrossLine);
+      testCase : (sideBySide, rightAngleCrossing, endpointTouch, endsOverlap, tJunction, crossingNearVertices, arcTouchesLine, nearlyParallel, nearlyParallelEndInTolerance, cornerEndsOverlap, middleSegmentOverlap, cornerAcrossLine, endpointGap, cornerGap, sectionOverlap);
 
       SET CONSTRAINT sideBySide : WHERE testCase == #sideBySide : NOT(GeoW_FunctionsExt.PolylinesOverlapWithTolerance(ALL, "geometry", 0.005));
       SET CONSTRAINT rightAngleCrossing : WHERE testCase == #rightAngleCrossing : NOT(GeoW_FunctionsExt.PolylinesOverlapWithTolerance(ALL, "geometry", 0.005));
@@ -26,8 +26,11 @@ MODEL TestSuite
       SET CONSTRAINT nearlyParallel : WHERE testCase == #nearlyParallel : NOT(GeoW_FunctionsExt.PolylinesOverlapWithTolerance(ALL, "geometry", 0.005));
       SET CONSTRAINT nearlyParallelEndInTolerance : WHERE testCase == #nearlyParallelEndInTolerance : NOT(GeoW_FunctionsExt.PolylinesOverlapWithTolerance(ALL, "geometry", 0.005));
       SET CONSTRAINT cornerEndsOverlap : WHERE testCase == #cornerEndsOverlap : NOT(GeoW_FunctionsExt.PolylinesOverlapWithTolerance(ALL, "geometry", 0.005));
-      SET CONSTRAINT middleSectionOverlap : WHERE testCase == #middleSectionOverlap : NOT(GeoW_FunctionsExt.PolylinesOverlapWithTolerance(ALL, "geometry", 0.005));
+      SET CONSTRAINT middleSegmentOverlap : WHERE testCase == #middleSegmentOverlap : NOT(GeoW_FunctionsExt.PolylinesOverlapWithTolerance(ALL, "geometry", 0.005));
       SET CONSTRAINT cornerAcrossLine : WHERE testCase == #cornerAcrossLine : NOT(GeoW_FunctionsExt.PolylinesOverlapWithTolerance(ALL, "geometry", 0.005));
+      SET CONSTRAINT endpointGap : WHERE testCase == #endpointGap : NOT(GeoW_FunctionsExt.PolylinesOverlapWithTolerance(ALL, "geometry", 0.005));
+      SET CONSTRAINT cornerGap : WHERE testCase == #cornerGap : NOT(GeoW_FunctionsExt.PolylinesOverlapWithTolerance(ALL, "geometry", 0.005));
+      SET CONSTRAINT sectionOverlap : WHERE testCase == #sectionOverlap : NOT(GeoW_FunctionsExt.PolylinesOverlapWithTolerance(ALL, "geometry", 0.005));
     END TestClass;
 
   END FunctionTestTopic;

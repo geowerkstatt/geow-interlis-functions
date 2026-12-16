@@ -126,7 +126,7 @@ public final class PolylinesOverlapWithToleranceIoxPlugin extends BaseInterlisFu
     /**
      * Two lines run alongside each other if, between two vertices lying within the tolerance of the other line,
      * both lines stay within the tolerance of each other. Such a stretch must be longer than the tolerance,
-     * unless both lines end in it (e.g. ends overshooting each other by a few millimeters).
+     * unless both lines end in it and their ends run past each other (e.g. overshooting by a few millimeters).
      * Only real vertices count, never points of stroked arcs: an arc touching a line or two long, nearly parallel
      * lines without vertices within the tolerance do not overlap.
      */
@@ -165,9 +165,15 @@ public final class PolylinesOverlapWithToleranceIoxPlugin extends BaseInterlisFu
             return false;
         }
 
-        boolean longerThanTolerance = stretchOnA.getLength() > tolerance && stretchOnB.getLength() > tolerance;
-        return longerThanTolerance
-                || (a.endsAt(start.positionOnA, end.positionOnA) && b.endsAt(start.positionOnB, end.positionOnB));
+        if (stretchOnA.getLength() > tolerance && stretchOnB.getLength() > tolerance) {
+            return true;
+        }
+        if (!a.endsAt(start.positionOnA, end.positionOnA) || !b.endsAt(start.positionOnB, end.positionOnB)) {
+            return false;
+        }
+
+        // Ends separated by a gap give a stretch without length on both lines
+        return stretchOnA.getLength() > EPSILON && stretchOnB.getLength() > EPSILON;
     }
 
     /**

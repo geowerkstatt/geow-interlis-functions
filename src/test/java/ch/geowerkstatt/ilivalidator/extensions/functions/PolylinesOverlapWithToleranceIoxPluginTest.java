@@ -77,9 +77,9 @@ public final class PolylinesOverlapWithToleranceIoxPluginTest {
     }
 
     @Test
-    void nearlyParallelLinesEndingInToleranceOverlap() {
+    void nearlyParallelLinesEndingInToleranceNoOverlap() {
         // 100 m lines with ends 3 mm apart
-        assertOverlap("nearlyParallelEndInTolerance");
+        assertNoOverlap("nearlyParallelEndInTolerance");
     }
 
     @Test
@@ -89,15 +89,33 @@ public final class PolylinesOverlapWithToleranceIoxPluginTest {
     }
 
     @Test
-    void middleSectionOverlap() {
+    void middleSegmentOverlap() {
         // Both lines have a segment inside the tolerance, without vertices on line A
-        assertOverlap("middleSectionOverlap");
+        assertOverlap("middleSegmentOverlap");
     }
 
     @Test
     void cornerAcrossLineNoOverlap() {
         // Line B has a corner that crosses over line A
         assertNoOverlap("cornerAcrossLine");
+    }
+
+    @Test
+    void endpointGapNoOverlap() {
+        // Collinear, line B starts 2 mm after line A ends
+        assertNoOverlap("endpointGap");
+    }
+
+    @Test
+    void cornerGapNoOverlap() {
+        // Right-angle corner, line B starts 2 mm beside the end of line A
+        assertNoOverlap("cornerGap");
+    }
+
+    @Test
+    void sectionOverlap() {
+        // Both lines have a section inside the tolerance, with one vertex on line A and one on line B
+        assertOverlap("sectionOverlap");
     }
 
     private void assertOverlap(String constraintName) {
