@@ -1,6 +1,6 @@
 INTERLIS 2.4;
 MODEL GeoW_FunctionsExt
-  AT "mailto:info@geowerkstatt.ch" VERSION "2025-05-28" =
+  AT "mailto:info@geowerkstatt.ch" VERSION "2026-12-10" =
     /**
     * Geometrie-Funktionen
     */
@@ -82,6 +82,16 @@ MODEL GeoW_FunctionsExt
     !!@ fn.since = "2023-12-18";
     !!sample = "SET CONSTRAINT WHERE type == #t3 : GeoW_FunctionsExt.PolylinesOverlap(ALL, "geometry");";
     FUNCTION PolylinesOverlap (Objects: OBJECTS OF ANYCLASS; LineAttr: TEXT): BOOLEAN;
+
+    !!@ fn.description = "Prüft, ob sich die Linien-Geometrien überlappen oder eine gemeinsame Teilstrecke vorhanden ist. Für 'Objects' können Objekte oder Geometrien angegeben werden. Für 'LineAttr' soll der Pfad zur Linien-Geometrie in INTERLIS 2 Syntax angegeben werden. Falls 'Objects' bereits die Geometrien enthält, soll für 'LineAttr' 'UNDEFINED' übergeben werden.";
+    !!@ fn.remarks = "Zwei Linien überlappen sich, wenn sie auf einer Strecke höchstens die Toleranz voneinander entfernt sind. Die Strecke beginnt und endet an Stützpunkten, die innerhalb der Toleranz der anderen Linie liegen, und muss länger als die Toleranz sein. Eine kürzere Strecke zählt nur, wenn beide Linien darin enden und sich ihre Enden überragen. Kreuzungen gelten nicht als Überlappungen und Zwischenpunkte von Kreisbögen gelten nicht als Stützpunkte.";
+    !!@ fn.param = "Objects: Ausgangsobjekte oder Geometrien.";
+    !!@ fn.param = "LineAttr: Pfad zum Geometrieattribut oder UNDEFINED.";
+    !!@ fn.param = "Tolerance: Toleranz, innerhalb welcher eine Überlappung auftreten kann.";
+    !!@ fn.return = "TRUE, wenn sich zwei Linien überlappen oder zwischen zwei Linien eine gemeinsame Teilstrecke vorhanden ist";
+    !!@ fn.since = "2026-12-10";
+    !!sample = "SET CONSTRAINT WHERE type == #t3 : GeoW_FunctionsExt.PolylinesOverlapWithTolerance(ALL, "geometry", 0.005);";
+    FUNCTION PolylinesOverlapWithTolerance(Objects: OBJECTS OF ANYCLASS; LineAttr: TEXT; Tolerance: NUMERIC): BOOLEAN;
 
     !!@ fn.description = "Sucht im aktuellen Transfer nach Objekten der angegebenen Klasse, welche das Filterkriterium erfüllen. Für 'FilterAttr' soll der Pfad zum Attribut in INTERLIS 2 Syntax angegeben werden. Für 'FilterValue' kann ein beliebiger Wert angegeben werden.";
     !!@ fn.param = "ObjectClass: Klassenreferenz der Objekte, die gesucht werden.";
